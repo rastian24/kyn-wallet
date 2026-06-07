@@ -13,7 +13,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 describe('LoginForm Integration', () => {
-  it('should redirect to /construction on successful login', async () => {
+  it('should redirect to /home on successful login', async () => {
     render(<LoginForm />);
 
     const emailInput = screen.getByLabelText(/Correo electrónico/i);
@@ -25,7 +25,7 @@ describe('LoginForm Integration', () => {
     fireEvent.click(loginButton);
 
     await waitFor(() => {
-      expect(mockPush).toHaveBeenCalledWith('/construction');
+      expect(mockPush).toHaveBeenCalledWith('/home');
     }, { timeout: 2000 });
   });
 

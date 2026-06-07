@@ -18,4 +18,14 @@ describe('AuthService', () => {
     });
     expect(result).toBe(false);
   });
+
+  it('exposes the current user after a successful login', async () => {
+    await AuthService.login({
+      Email: 'tucorreo@ejemplo.com',
+      Password: 'password123',
+    });
+    const user = AuthService.getCurrentUser();
+    expect(user).not.toBeNull();
+    expect(user?.Email).toBe('tucorreo@ejemplo.com');
+  });
 });
