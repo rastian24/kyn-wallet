@@ -58,7 +58,7 @@ const LoginForm: React.FC = () => {
       });
 
       if (success) {
-        router.push('/construction');
+        router.push('/home');
       } else {
         setAuthError('Credenciales inválidas. Por favor, intenta de nuevo.');
       }

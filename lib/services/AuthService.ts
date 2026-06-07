@@ -4,6 +4,7 @@ import { UserStore } from './UserStore';
 export interface IAuthService {
   login(credentials: AuthCredentials): Promise<boolean>;
   isAuthenticated(): boolean;
+  getCurrentUser(): User | null;
 }
 
 let currentUser: User | null = null;
@@ -25,5 +26,9 @@ export const AuthService: IAuthService = {
 
   isAuthenticated(): boolean {
     return currentUser !== null;
+  },
+
+  getCurrentUser(): User | null {
+    return currentUser;
   },
 };

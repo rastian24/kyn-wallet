@@ -1,4 +1,6 @@
 import React from 'react';
+import KynCard from './ui/KynCard';
+import { HomeService } from '../lib/services/HomeService';
 
 interface BrandPanelProps {
   /** Líneas del título principal. Default = título del Login. */
@@ -45,21 +47,11 @@ const BrandPanel: React.FC<BrandPanelProps> = ({
       </div>
 
       {/* Card Mockup */}
-      <div className="bg-white/16 border border-white/35 flex flex-col h-[210px] items-start justify-between px-[26px] py-[24px] relative rounded-[22px] shrink-0 w-[360px] mt-[238px]">
-        <div className="flex items-center justify-between relative shrink-0 w-full">
-          <p className="font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap">
-            Kyn Card
-          </p>
-          <div className="bg-[#ffd980e6] h-[28px] relative rounded-[6px] shrink-0 w-[38px]" />
-        </div>
-        <p className="font-medium leading-[normal] not-italic relative shrink-0 text-[20px] text-white tracking-[1px] whitespace-pre">
-          {`5294  ••••  ••••  4827`}
-        </p>
-        <div className="flex font-medium items-center justify-between leading-[normal] not-italic relative shrink-0 text-[13px] text-white/90 w-full whitespace-nowrap">
-          <p className="relative shrink-0">STEVEN LUNA</p>
-          <p className="relative shrink-0">12/29</p>
-        </div>
-      </div>
+      <KynCard
+        card={HomeService.getCard()}
+        variant="translucent"
+        className="h-[210px] w-[360px] mt-[238px] shrink-0"
+      />
     </div>
   );
 };
